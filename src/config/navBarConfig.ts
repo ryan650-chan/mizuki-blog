@@ -133,6 +133,14 @@ export const navBarConfig: NavBarConfig = {
 		// 预设链接：归档
 		LinkPreset.Archive,
 
+		// 外部站点：Ryan Now（此刻在做什么）
+		{
+			name: "Now",
+			url: "https://now.ryan650.cn/",
+			icon: "material-symbols:schedule",
+			external: true,
+		},
+
 		// 自定义一级下拉菜单示例：外部链接集合
 		{
 			name: "Links",
