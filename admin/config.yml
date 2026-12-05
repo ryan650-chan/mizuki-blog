@@ -1,0 +1,56 @@
+# 后台编辑器配置（Sveltia CMS）
+#
+# 部署后访问 https://blog.ryan650.cn/admin 即可图形化写文章、传图、发布。
+# 首次使用需要先配置 OAuth（见 docs/WRITING.md 的「三、网页后台」一节），
+# 把下面的 base_url 换成你的 Worker 地址。
+
+backend:
+  name: github
+  repo: ryan650-chan/mizuki-blog
+  branch: main
+  # OAuth 中转服务地址，例如 https://sveltia-cms-auth.ryan650.workers.dev
+  base_url: https://sveltia-cms-auth.example.workers.dev
+
+# 图片上传落点：public/images/uploads → 文章里引用 /images/uploads/xxx.webp
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: zh_Hans
+site_url: https://blog.ryan650.cn
+logo_url: https://blog.ryan650.cn/favicon/favicon.ico
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: src/content/posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{published}}"
+    sortable_fields: [published, title]
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: published, label: 发布日期, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: updated, label: 更新日期, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: draft, label: 草稿, widget: boolean, default: false }
+      - { name: description, label: 摘要, widget: text, required: false }
+      - { name: image, label: 封面图, widget: image, required: false, choose_url: true }
+      - { name: tags, label: 标签, widget: list, required: false, default: [] }
+      - { name: category, label: 分类, widget: string, required: false }
+      - { name: lang, label: 语言, widget: string, required: false, default: "" }
+      - { name: pinned, label: 置顶, widget: boolean, default: false }
+      - { name: comment, label: 允许评论, widget: boolean, default: true }
+      - { name: body, label: 正文, widget: markdown }
+
+  - name: spec
+    label: 独立页面
+    label_singular: 页面
+    folder: src/content/spec
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: body, label: 内容, widget: markdown }
